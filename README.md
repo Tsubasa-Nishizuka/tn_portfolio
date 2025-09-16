@@ -47,10 +47,9 @@ Next.js 15 + TypeScript + PostgreSQL で構築した、本格的な認証・AI�
 - **アダプターパターン**: DB抽象化層によるスケーラブル設計
 
 ### データベース（柔軟な選択肢）
-- **本番環境**: PostgreSQL (Contabo VPS)
-- **開発環境**: PostgreSQL（ローカル開発でも PostgreSQL を使用します）
-- **代替オプション**: SQLite（軽量な検証・開発用）、MySQL、MariaDB（アダプター切り替えで対応可能）。また、AWS RDS や Azure Database などのマネージドホスティングも利用可能です。NoSQL（MongoDB、DynamoDB、Firestore）などの選択肢にも対応します。
-ただし、スケーラビリティや検索・集計性能を重視する場合は PostgreSQL を推奨します。主な技術的利点として、組み込みの全文検索（tsvector/tsearch）や GIN/GiST インデックス、`pg_trgm` による高速な類似検索、JSONB とそのインデックスによる半構造化データの効率的検索、さらにパーティショニング・レプリケーション・並列クエリ等の性能最適化機能が充実しており、大規模データでの検索・集計・分析処理に適しているためです。
+- **本番環境**: PostgreSQL (Contabo VPS / AWS RDS / Azure Database)
+- **開発環境**: SQLite (ローカル開発用)
+- **代替オプション**: MySQL, MariaDB (アダプター切り替えで対応可能)
 
 ### AI・外部サービス
 - **Google Generative AI**: Gemini Pro モデル
@@ -86,31 +85,3 @@ DATABASE_TYPE=mysql
 
 # PostgreSQL (推奨)
 DATABASE_TYPE=postgresql
-````
-
-## 🚀 セットアップ
-
-```bash
-# 依存関係インストール
-yarn install
-
-# 環境変数設定
-cp .env.example .env.local
-
-# .env.local に以下の環境変数を設定してください
-# DATABASE_TYPE=postgresql  # または sqlite/mysql
-# NEXTAUTH_SECRET=your-secret-key
-# NEXTAUTH_URL=http://localhost:3000
-# GEMINI_API_KEY=your-gemini-api-key  # Google Gemini API キー（Chatbot 利用時に必須）
-
-# データベース初期化（SQLiteの場合）
-yarn db:init
-
-# 開発サーバー起動
-yarn dev
-
-# 本番ビルド
-yarn build
-```
-
-> **注意**: AI Chatbot 機能を利用するには、Google AI Studio（Google Generative AI）から取得した `GEMINI_API_KEY` の設定が必要です。`.env.local` に `GEMINI_API_KEY` が設定されていない場合、Chatbot は機能しません。

@@ -1,0 +1,31 @@
+export const FONT_FAMILIES = [
+  { value: 'Arial', label: 'Arial' },
+  { value: 'Times New Roman', label: 'Times New Roman' },
+  { value: 'Calibri', label: 'Calibri' },
+  { value: 'Georgia', label: 'Georgia' },
+  { value: 'Verdana', label: 'Verdana' },
+  { value: 'Helvetica', label: 'Helvetica' },
+  { value: 'Roboto', label: 'Roboto (Google)' },
+  { value: 'Open Sans', label: 'Open Sans (Google)' },
+  { value: 'Lato', label: 'Lato (Google)' },
+  { value: 'Montserrat', label: 'Montserrat (Google)' },
+  { value: 'Source Sans Pro', label: 'Source Sans Pro (Google)' },
+];
+
+export const FONT_SIZES = [
+  { value: '8', label: '8pt' },
+  { value: '9', label: '9pt' },
+  { value: '10', label: '10pt' },
+  { value: '11', label: '11pt' },
+  { value: '12', label: '12pt' },
+  { value: '14', label: '14pt' },
+  { value: '16', label: '16pt' },
+  { value: '18', label: '18pt' },
+  { value: '20', label: '20pt' },
+  { value: '22', label: '22pt' },
+  { value: '24', label: '24pt' },
+  { value: '26', label: '26pt' },
+  { value: '28', label: '28pt' },
+  { value: '36', label: '36pt' },
+  { value: '48', label: '48pt' },
+];
